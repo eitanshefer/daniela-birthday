@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Daniela &mdash; An Exclusive Birthday Listing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Italiana&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+            color: #0D2F4F;
+            background: #FDF8F0;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CSS CUSTOM PROPERTIES
+           ============================================ */
+        :root {
+            --color-cream: #FDF8F0;
+            --color-sand: #F5EDE3;
+            --color-azure: #1B6B8A;
+            --color-navy: #0D2F4F;
+            --color-terracotta: #C4572A;
+            --color-gold: #C9A84C;
+            --color-olive: #6B7F3B;
+            --color-white: #FFFFFF;
+            --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            --font-body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+            --font-accent: 'Italiana', Georgia, serif;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(13, 47, 79, 0.95);
+            padding: 12px 40px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-brand {
+            font-family: var(--font-accent);
+            color: var(--color-gold);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav { padding: 16px 24px; }
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #0D2F4F 0%, #1B6B8A 40%, #2d8fa5 70%, #0D2F4F 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            padding: 40px 24px;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating decorative elements */
+        .hero-decoration {
+            position: absolute;
+            opacity: 0.07;
+            font-size: 120px;
+            pointer-events: none;
+        }
+
+        .hero-deco-1 {
+            top: 10%;
+            left: 8%;
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        .hero-deco-2 {
+            top: 60%;
+            right: 10%;
+            animation: float2 10s ease-in-out infinite;
+            font-size: 90px;
+        }
+
+        .hero-deco-3 {
+            bottom: 15%;
+            left: 15%;
+            animation: float3 7s ease-in-out infinite;
+            font-size: 80px;
+        }
+
+        .hero-deco-4 {
+            top: 25%;
+            right: 20%;
+            animation: float1 9s ease-in-out infinite reverse;
+            font-size: 60px;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(-4deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(3deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-line {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-line:nth-child(1) { animation-delay: 0.3s; }
+        .hero-line:nth-child(2) { animation-delay: 0.8s; }
+        .hero-line:nth-child(3) { animation-delay: 1.3s; }
+        .hero-line:nth-child(4) { animation-delay: 1.8s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-label {
+            font-family: var(--font-accent);
+            color: var(--color-gold);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            color: var(--color-white);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            color: rgba(255, 255, 255, 0.75);
+            font-size: clamp(0.9rem, 2vw, 1.15rem);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+        }
+
+        .hero-scroll {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .hero-scroll:hover { color: var(--color-gold); }
+
+        .hero-scroll-arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 1.5px solid currentColor;
+            border-bottom: 1.5px solid currentColor;
+            transform: rotate(45deg);
+            animation: bounceDown 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(8px); }
+        }
+
+        /* ============================================
+           SECTION SHARED STYLES
+           ============================================ */
+        .section {
+            padding: 100px 24px;
+        }
+
+        .section-label {
+            font-family: var(--font-accent);
+            color: var(--color-gold);
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 400;
+            text-align: center;
+            color: var(--color-navy);
+            margin-bottom: 60px;
+            line-height: 1.2;
+        }
+
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           PROPERTY LISTING SECTION
+           ============================================ */
+        .listing {
+            background: var(--color-sand);
+        }
+
+        .listing-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .listing-hero {
+            height: 300px;
+            background: linear-gradient(135deg, #1B6B8A 0%, #2d8fa5 30%, #e8a87c 70%, #C4572A 100%);
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+
+        .listing-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--color-gold);
+            color: var(--color-white);
+            padding: 6px 18px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+
+        .listing-price-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--color-navy);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: right;
+        }
+
+        .listing-price-tag .price {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-terracotta);
+        }
+
+        .listing-price-tag .price-note {
+            font-size: 0.7rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .listing-hero-text {
+            color: var(--color-white);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .listing-hero-text h2 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .listing-hero-text p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .listing-body {
+            padding: 40px;
+        }
+
+        .listing-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 32px;
+        }
+
+        .listing-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 28px;
+        }
+
+        .listing-detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .listing-detail-icon {
+            font-size: 1.5rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-sand);
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .listing-detail-text .detail-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            font-weight: 600;
+        }
+
+        .listing-detail-text .detail-value {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        @media (max-width: 600px) {
+            .listing-hero { height: 220px; padding: 20px; }
+            .listing-hero-text h2 { font-size: 1.6rem; }
+            .listing-body { padding: 24px; }
+            .listing-price-tag { display: none; }
+        }
+
+        /* ============================================
+           AMENITIES GRID
+           ============================================ */
+        .amenities {
+            background: var(--color-cream);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .amenity-card {
+            background: var(--color-white);
+            border-radius: 14px;
+            padding: 36px 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amenity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-terracotta));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .amenity-card:hover::before {
+            opacity: 1;
+        }
+
+        .amenity-icon {
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .amenity-name {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .amenity-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           TRAVEL ITINERARY TIMELINE
+           ============================================ */
+        .itinerary {
+            background: var(--color-sand);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--color-gold), var(--color-terracotta));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+            padding-right: calc(50% + 40px);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            padding-left: calc(50% + 40px);
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background: var(--color-gold);
+            border: 3px solid var(--color-cream);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+
+        .timeline-card {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            width: 100%;
+        }
+
+        .timeline-month {
+            font-family: var(--font-accent);
+            color: var(--color-terracotta);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .timeline-location {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex-direction: row;
+                padding-left: 60px;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        /* ============================================
+           HEARTFELT CLOSING
+           ============================================ */
+        .closing {
+            background: linear-gradient(135deg, #0D2F4F 0%, #1B6B8A 50%, #0D2F4F 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px;
+        }
+
+        .closing-label {
+            font-family: var(--font-accent);
+            color: rgba(201, 168, 76, 0.8);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .closing-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 400;
+            margin-bottom: 36px;
+            line-height: 1.2;
+            background: linear-gradient(90deg, var(--color-gold), #e8c97a, var(--color-gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        .closing-text {
+            max-width: 600px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .closing-signature {
+            margin-top: 40px;
+            color: var(--color-gold);
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: #0a2340;
+            text-align: center;
+            padding: 60px 24px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-brand {
+            font-family: var(--font-accent);
+            color: var(--color-gold);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-bottom: 32px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .book-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--color-gold), #d4af5b);
+            color: var(--color-navy);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 32px;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(201, 168, 76, 0.4);
+        }
+
+        .book-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer-disclaimer {
+            font-size: 0.72rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============================================
+           TOAST NOTIFICATION
+           ============================================ */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-navy);
+            color: var(--color-white);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            transition: bottom 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+            max-width: 90vw;
+            border: 1px solid var(--color-gold);
+        }
+
+        .toast.show {
+            bottom: 40px;
+        }
+
+        /* ============================================
+           REDUCED MOTION
+           ============================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hero-line {
+                opacity: 1;
+                transform: none;
+            }
+
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="nav" id="nav">
+        <div class="nav-brand">Villa Daniela</div>
+        <ul class="nav-links">
+            <li><a href="#listing">The Property</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#itinerary">Itinerary</a></li>
+            <li><a href="#closing">The Wish</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <section id="hero" class="hero">
+        <!-- Floating decorative elements -->
+        <div class="hero-decoration hero-deco-1">&#127807;</div>
+        <div class="hero-decoration hero-deco-2">&#9728;</div>
+        <div class="hero-decoration hero-deco-3">&#127754;</div>
+        <div class="hero-decoration hero-deco-4">&#9734;</div>
+
+        <div class="hero-content">
+            <div class="hero-line">
+                <p class="hero-label">Exclusive Private Listing &mdash; By Invitation Only</p>
+            </div>
+            <div class="hero-line">
+                <h1 class="hero-title">Happy Birthday, Daniela</h1>
+            </div>
+            <div class="hero-line">
+                <p class="hero-subtitle">The Mediterranean&rsquo;s Most Coveted Birthday Celebration<br>One Day Only &mdash; Act Now Before The Sun Sets</p>
+            </div>
+            <div class="hero-line">
+                <div class="hero-scroll" onclick="document.getElementById('listing').scrollIntoView({behavior:'smooth'})">
+                    <span>Scroll to begin your private tour</span>
+                    <div class="hero-scroll-arrow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PROPERTY LISTING SECTION
+         ============================================ -->
+    <section id="listing" class="section listing">
+        <div class="section-label scroll-reveal">Featured Property</div>
+        <h2 class="section-title scroll-reveal">The Listing</h2>
+
+        <div class="listing-card scroll-reveal">
+            <div class="listing-hero">
+                <div class="listing-badge">Exclusive &mdash; Birthday Edition</div>
+                <div class="listing-price-tag">
+                    <div class="price">1,000,000 Birthday Wishes</div>
+                    <div class="price-note">Negotiable. Fine, you can have them all.</div>
+                </div>
+                <div class="listing-hero-text">
+                    <h2>Villa Daniela &mdash; Santorini, Greece</h2>
+                    <p>A Once-in-a-Lifetime Property (Much Like Its Namesake)</p>
+                </div>
+            </div>
+            <div class="listing-body">
+                <p class="listing-description">
+                    Perched on the sun-kissed cliffs of Santorini, with views that almost &mdash;
+                    <em>almost</em> &mdash; rival the birthday girl herself, Villa Daniela is a rare find.
+                    Originally constructed by the Greek gods as a retirement home for Aphrodite,
+                    it has since been rezoned for women of equally legendary beauty and impeccable taste.
+                    The property features whitewashed walls that have never seen a single bad day,
+                    much like Daniela at brunch.
+                </p>
+
+                <div class="listing-details">
+                    <div class="listing-detail">
+                        <div class="listing-detail-icon">&#128716;</div>
+                        <div class="listing-detail-text">
+                            <div class="detail-label">Bedrooms</div>
+                            <div class="detail-value">As many as you want. It's your birthday.</div>
+                        </div>
+                    </div>
+                    <div class="listing-detail">
+                        <div class="listing-detail-icon">&#128705;</div>
+                        <div class="listing-detail-text">
+                            <div class="detail-label">Bathrooms</div>
+                            <div class="detail-value">Each with a view of the Aegean. Tears of joy are complimentary.</div>
+                        </div>
+                    </div>
+                    <div class="listing-detail">
+                        <div class="listing-detail-icon">&#128197;</div>
+                        <div class="listing-detail-text">
+                            <div class="detail-label">Year Built</div>
+                            <div class="detail-value">The same year perfection was invented.</div>
+                        </div>
+                    </div>
+                    <div class="listing-detail">
+                        <div class="listing-detail-icon">&#128176;</div>
+                        <div class="listing-detail-text">
+                            <div class="detail-label">HOA Fees</div>
+                            <div class="detail-value">None. Queens don't pay HOA fees.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         AMENITIES GRID
+         ============================================ -->
+    <section id="amenities" class="section amenities">
+        <div class="section-label scroll-reveal">Villa Features</div>
+        <h2 class="section-title scroll-reveal">Property Amenities</h2>
+
+        <div class="amenities-grid">
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#127946;</span>
+                <h3 class="amenity-name">Infinity Pool of Compliments</h3>
+                <p class="amenity-desc">Heated year-round with genuine admiration. Depth: bottomless, much like your charm. Lifeguard on duty, though drowning in compliments has never been a legal concern.</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#127863;</span>
+                <h3 class="amenity-name">Private Wine Cellar</h3>
+                <p class="amenity-desc">Stocked exclusively with wines aged to perfection &mdash; much like the birthday girl herself. (We said aged. We meant <em>matured</em>. We meant... <em>elevated</em>. Moving on.)</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#127811;</span>
+                <h3 class="amenity-name">Ancient Olive Grove</h3>
+                <p class="amenity-desc">Over 200 trees, each one representing a person who considers you absolutely wonderful. We ran out of trees, actually. The nursery is on backorder.</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#127749;</span>
+                <h3 class="amenity-name">Sunset Terrace</h3>
+                <p class="amenity-desc">Engineered so the sun sets directly in front of you every evening, because even celestial bodies know when to make an entrance for Daniela.</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#128218;</span>
+                <h3 class="amenity-name">Private Library</h3>
+                <p class="amenity-desc">Leather-bound volumes in seven languages, though the most compelling story on the premises is still yours. First edition, obviously.</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#128104;&#8205;&#127859;</span>
+                <h3 class="amenity-name">Personal Chef</h3>
+                <p class="amenity-desc">A Michelin-starred chef who prepares whatever you desire, though he admits he'll never create anything as refined as your taste. His words, not ours. Well, also ours.</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#9973;</span>
+                <h3 class="amenity-name">Private Yacht Access</h3>
+                <p class="amenity-desc">A 40-foot sailboat named &ldquo;S.S. Daniela&rdquo; &mdash; because every vessel in the harbor was already turning in your direction anyway.</p>
+            </div>
+
+            <div class="amenity-card scroll-reveal">
+                <span class="amenity-icon">&#11088;</span>
+                <h3 class="amenity-name">Rooftop Observatory</h3>
+                <p class="amenity-desc">For stargazing, though astronomers have confirmed the brightest thing on this island is already at the villa. Peer-reviewed and everything.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TRAVEL ITINERARY
+         ============================================ -->
+    <section id="itinerary" class="section itinerary">
+        <div class="section-label scroll-reveal">Your Exclusive Itinerary</div>
+        <h2 class="section-title scroll-reveal">The Year Ahead, as Planned by the Universe</h2>
+
+        <div class="timeline">
+            <div class="timeline-item scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-month">March 2026</div>
+                    <h3 class="timeline-location">Amalfi Coast, Italy &#127470;&#127481;</h3>
+                    <p class="timeline-desc">Begin the new year of your life the Italian way: with espresso, sea views, and absolutely zero urgency. The universe prescribes: more spontaneous joy and at least three extra scoops of gelato per day. Doctor&rsquo;s orders. (The doctor is Italian. He understands.)</p>
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-month">May 2026</div>
+                    <h3 class="timeline-location">Dubrovnik, Croatia &#127469;&#127479;</h3>
+                    <p class="timeline-desc">Walk ancient walls, collect new adventures. This is the month the universe delivers something wonderful you weren&rsquo;t expecting. Also, the seafood is unreasonable. In the best way.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-month">July 2026</div>
+                    <h3 class="timeline-location">Mykonos, Greece &#127468;&#127479;</h3>
+                    <p class="timeline-desc">Peak season, peak you. This is the month where everything you&rsquo;ve been working toward starts showing results. Also, the windmills are lovely and the sunset cocktails are non-negotiable.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-month">September 2026</div>
+                    <h3 class="timeline-location">Porto, Portugal &#127477;&#127481;</h3>
+                    <p class="timeline-desc">The month for savoring &mdash; port wine, tiled streets, golden light. The universe schedules: a moment of profound contentment you&rsquo;ll remember for years. And possibly a rather large cheese board.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-month">November 2026</div>
+                    <h3 class="timeline-location">C&ocirc;te d&rsquo;Azur, France &#127467;&#127479;</h3>
+                    <p class="timeline-desc">Because by November, you&rsquo;ll have accomplished so much this year that only the French Riviera is an appropriate backdrop for your reflection. Wear sunglasses indoors. You&rsquo;ve earned it.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-month">February 2027</div>
+                    <h3 class="timeline-location">Back to Santorini &#127468;&#127479;</h3>
+                    <p class="timeline-desc">Full circle. Same cliffs, same breathtaking views, but you? Even more extraordinary than the year before. Villa Daniela will be waiting, freshly stocked with compliments and an unreasonable amount of birthday cake.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         HEARTFELT CLOSING
+         ============================================ -->
+    <section id="closing" class="section closing">
+        <div class="scroll-reveal">
+            <p class="closing-label">In all seriousness...</p>
+        </div>
+        <div class="scroll-reveal">
+            <h2 class="closing-title">Happy Birthday, Daniela.</h2>
+        </div>
+        <div class="scroll-reveal">
+            <p class="closing-text">
+                You deserve every beautiful thing this world has to offer &mdash;
+                the laughter, the sunsets, the unexpected joys,
+                and yes, maybe even a villa in Santorini someday.
+            </p>
+        </div>
+        <div class="scroll-reveal">
+            <p class="closing-text">
+                May this year bring you more happiness than you can hold,
+                more love than you thought possible,
+                and more adventures than any itinerary could contain.
+            </p>
+        </div>
+        <div class="scroll-reveal">
+            <p class="closing-text">
+                Here&rsquo;s to you &mdash; brilliant, graceful, and endlessly wonderful.
+            </p>
+        </div>
+        <div class="scroll-reveal">
+            <p class="closing-signature">With love and the warmest birthday wishes</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer-brand">Totally Real Mediterranean Estates, Ltd.</div>
+        <p class="footer-tagline">&ldquo;Selling Dreams Since This Morning&rdquo;</p>
+
+        <button class="book-btn" id="book-btn">&#127881; Book a Viewing &#127881;</button>
+
+        <p class="footer-disclaimer">
+            Villa Daniela is a fictional property. No actual villas were harmed in the making of this birthday card.
+            Any resemblance to real estate listings, living or dead, is purely aspirational.
+            The olive trees are real in spirit. The compliments are 100% genuine.
+        </p>
+    </footer>
+
+    <!-- ============================================
+         TOAST NOTIFICATION
+         ============================================ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+    <script>
+        /* ============================================
+           CONFETTI EFFECTS
+           ============================================ */
+        const brandColors = ['#C9A84C', '#C4572A', '#1B6B8A', '#6B7F3B', '#FDF8F0', '#e8c97a'];
+
+        function fireBirthdayConfetti() {
+            // Left side
+            confetti({
+                particleCount: 80,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0, y: 0.65 },
+                colors: brandColors
+            });
+            // Right side
+            confetti({
+                particleCount: 80,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1, y: 0.65 },
+                colors: brandColors
+            });
+        }
+
+        function fireCenterConfetti() {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.5 },
+                colors: brandColors
+            });
+        }
+
+        function fireBookingConfetti() {
+            const duration = 2000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.8 },
+                    colors: brandColors
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.8 },
+                    colors: brandColors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        // Fire on page load
+        window.addEventListener('load', () => {
+            setTimeout(fireBirthdayConfetti, 1500);
+        });
+
+        // Fire on hero click
+        document.getElementById('hero').addEventListener('click', (e) => {
+            if (e.target.closest('.hero-scroll')) return;
+            fireCenterConfetti();
+        });
+
+        /* ============================================
+           BOOK NOW BUTTON + TOAST
+           ============================================ */
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        document.getElementById('book-btn').addEventListener('click', () => {
+            fireBookingConfetti();
+            showToast('🎉 Booking confirmed! (Just kidding. But happy birthday, Daniela!) 🎂');
+        });
+
+        /* ============================================
+           SCROLL REVEAL (INTERSECTION OBSERVER)
+           ============================================ */
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add staggered delay for grid items
+                    const parent = entry.target.parentElement;
+                    if (parent && parent.classList.contains('amenities-grid')) {
+                        const siblings = [...parent.querySelectorAll('.scroll-reveal')];
+                        const idx = siblings.indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${idx * 0.1}s`;
+                    }
+
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ============================================
+           NAV SCROLL EFFECT
+           ============================================ */
+        const nav = document.getElementById('nav');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        }, { passive: true });
+
+        /* ============================================
+           SMOOTH SCROLL FOR NAV LINKS
+           ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
